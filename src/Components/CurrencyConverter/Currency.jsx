@@ -1,5 +1,6 @@
 import {useState,useEffect} from "react";
 import {FaArrowLeft} from "react-icons/fa"
+import {FaArrowRightFromBracket} from "react-icons/fa6"
 import {onAuthStateChanged,signOut} from "firebase/auth"
 import {auth} from "../FirebaseConfig.js"
 import {useNavigate,Link} from "react-router-dom"
@@ -67,10 +68,10 @@ function handleLogout(){
     return (
         <section className="currency">
           <div className="logout_and_return_home">
-                   <Link to="/dashboard" className="dashboard-link"><FaArrowLeft/> Return to dashboard</Link>
-                   <button onClick={handleLogout}>Logout</button>
+                   
+                   <button onClick={handleLogout}><FaArrowRightFromBracket className="logout-icon"/></button>
             </div>
-             <img src={logo} width="100"/>
+             <Link to="/dashboard"><img src={logo} width="100"/></Link>
              <p className="welcome-text">Welcome back {user} !</p>
             <p className="currency-text-con">CURRENCY CONVERTER</p>
             <h2>Make every currency count.</h2>

@@ -56,9 +56,9 @@ function Register(){
     return(
           <div className="register-container">
 
-            <Link to="/" className="home-page-link"> <FaArrowLeft/> Return to home page</Link>
+           
 
-                <img src={logo} width="100"/>  
+                <Link to="/"><img src={logo} width="100"/></Link> 
                 <h2>PolyKit - Registration page</h2>
                 <h3>Everything you need. One place.</h3>
                 <p>Create your PolyKit account and bring your everyday tools together in one simple workspace.</p>

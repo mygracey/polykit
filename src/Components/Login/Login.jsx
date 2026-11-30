@@ -69,8 +69,8 @@ useEffect(()=>{
     return(
         
       <div className="login-container">
-        <Link to="/" className="home-page-link "><FaArrowLeft/> Return to home page</Link>
-        <img src={logo} width="100"/>
+        
+        <Link to="/"><img src={logo} width="100"/></Link>
         <h2>PolyKit - Login page</h2>
         <h3>{success}</h3>
         <p>Your everyday tools are just a sign-in away. Pick up right where you left off.</p>

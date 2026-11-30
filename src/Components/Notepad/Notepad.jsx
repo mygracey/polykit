@@ -7,7 +7,7 @@ import {Link,useNavigate} from "react-router-dom"
 import {onAuthStateChanged,signOut} from "firebase/auth"
 import {auth,db} from "../FirebaseConfig.js"
 import {push,ref,set,serverTimestamp,onValue} from "firebase/database"
-
+import {FaArrowRightFromBracket} from "react-icons/fa6"
 
 import "./Notepad.css"
 
@@ -120,10 +120,10 @@ function handleLogout(){
     return (
         <section className="notepad-container">
             <div className="logout_and_return_home">
-                   <Link to="/dashboard" className="dashboard-link"><FaArrowLeft/> Return to dashboard</Link>
-                   <button onClick={handleLogout}>Logout</button>
+                   
+                   <button onClick={handleLogout}><FaArrowRightFromBracket className="logout-icon"/></button>
             </div>
-            <img src={logo} width="100"/>
+            <Link to="/dashboard"><img src={logo} width="100"/></Link>
             <p className="notepad-text-con">NOTEPAD</p>
             <p className="welcome-text">Welcome back {user} !</p>
             <h2>Your thoughts beautifully organised.</h2>
