@@ -4,6 +4,7 @@ import {FaArrowRightFromBracket} from "react-icons/fa6"
 import {onAuthStateChanged,signOut} from "firebase/auth"
 import {auth} from "../FirebaseConfig.js"
 import {useNavigate,Link} from "react-router-dom"
+import Navbar from "../Navbar/Navbar"
 
 
 
@@ -67,6 +68,7 @@ function handleLogout(){
 
     return (
         <section className="currency">
+            {user?<Navbar/>:""}
           <div className="logout_and_return_home">
                    
                    <button onClick={handleLogout}><FaArrowRightFromBracket className="logout-icon"/></button>

@@ -75,6 +75,40 @@
     font-size: 1rem;
 }
 
+.task .display-task-board {
+    width: 100%;
+    height: fit-content;
+    background: transparent;
+}
+
+.task .display-task-board ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.task .display-task-board ul li {
+    width: 83%;
+    height: fit-content;
+    padding: 1rem;
+    background: white;
+    margin-top: 0.5rem;
+    border-radius: 1rem;
+    display: block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+
+}
+
+.task .task-trash-icon {
+    font-size: 1.2rem;
+    color: orangered;
+}
+
 @media(max-width:1000px) {
     .task {
         max-width: 1000px;

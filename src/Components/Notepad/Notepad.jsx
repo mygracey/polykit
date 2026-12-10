@@ -6,8 +6,9 @@ import {FaTrash,FaArrowLeft} from "react-icons/fa"
 import {Link,useNavigate} from "react-router-dom"
 import {onAuthStateChanged,signOut} from "firebase/auth"
 import {auth,db} from "../FirebaseConfig.js"
-import {push,ref,set,serverTimestamp,onValue} from "firebase/database"
+import {push,ref,set,serverTimestamp,onValue,remove} from "firebase/database"
 import {FaArrowRightFromBracket} from "react-icons/fa6"
+import Navbar from "../Navbar/Navbar"
 
 import "./Notepad.css"
 
@@ -21,7 +22,7 @@ function Notepad(){
     const navigate=useNavigate()
     const[user,setUser]=useState(null)
     const[notes,setNotes]=useState("")
-    const[noteList,setNoteList]=useState([])
+    const[noteList,setNoteList]=useState({})
 
     useEffect(()=>{
         const unsubscribed=onAuthStateChanged(auth,(currentUser)=>{
@@ -78,38 +79,40 @@ function Notepad(){
     }
     
 
-
     useEffect(()=>{
+        const unsubscribed = onAuthStateChanged(auth,(currentUser)=>{
+            if(currentUser){
+                
 
-        const noteDbRef=ref(db,`polykitdb/${user}/notes`)
-
-        onValue(noteDbRef,(snapshot)=>{
-            
-              const data=snapshot.val();
-
-              if(data){
-                const saveNotes=Object.entries(data).map(([id,value])=>({
-                    id:id,
-                    ...value
+                const displayDbRef = ref(db,`polykitdb/${currentUser.uid}/notes`)
+                onValue(displayDbRef,(snapshot)=>{
+                    const data = snapshot.val()
+                    if(data){
+                        setNoteList(data)
+                    }
+                    else{
+                        setNoteList({})
+                    }
                 })
-            );
-            setNoteList(saveNotes)
-            console.log("this is great")
-
-
-              }else{
-                setNoteList([])
-              }
-
-
-
-
-                 
+            }
         })
-
-    
-
+        return ()=>unsubscribed()
     },[])
+
+
+  
+
+//deleting individual list from the database
+
+function handleRemoveNote(id){
+    const user = auth.currentUser 
+    if(!user){
+        return
+    }
+
+    const RemoveDbRef = ref(db,`polykitdb/${user.uid }/notes/${id}`)
+    remove(RemoveDbRef)
+}
 
 
 function handleLogout(){
@@ -119,6 +122,7 @@ function handleLogout(){
 
     return (
         <section className="notepad-container">
+            {user ? <Navbar/> : ""}
             <div className="logout_and_return_home">
                    
                    <button onClick={handleLogout}><FaArrowRightFromBracket className="logout-icon"/></button>
@@ -146,17 +150,14 @@ function handleLogout(){
             <button className="save-notes-btn" onClick={saveNotes}>Save notes</button>
 
             <div className="display-notes">
-               {noteList.map((item)=>{
-                return(
-                     <ul>
-                    <li key={item.id}>
-                        <p>{item.content}</p>
-                    </li>
-                </ul>
-                
-                )
-               
-               })}
+                {Object.entries(noteList).map(([id,note])=>{
+                    return(
+                        <ul key={id}>
+                            <div className="noteline">{note.content}  <FaTrash className="noteTrash" onClick={()=>handleRemoveNote(id)}/></div>
+                        </ul>
+                    )
+                })}
+              
             </div>
 
         </section>

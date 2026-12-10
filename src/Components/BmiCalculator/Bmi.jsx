@@ -5,6 +5,7 @@ import logo from "../../assets/polykit-removebg.png"
 import {Link,useNavigate} from "react-router-dom";
 import {FaArrowLeft} from "react-icons/fa"
 import {FaArrowRightFromBracket} from "react-icons/fa6"
+import Navbar from "../Navbar/Navbar"
 
 import "./Bmi.css"
 
@@ -70,6 +71,7 @@ function BMI(){
 
     return(
         <section className="bmi-container">
+            {user?<Navbar/>:""}
             <div className="logout_and_return_home">
                  
                  <button onClick={handleLogout}><FaArrowRightFromBracket className="logout-icon"/></button>

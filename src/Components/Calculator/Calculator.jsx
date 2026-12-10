@@ -6,6 +6,7 @@ import {useNavigate} from "react-router-dom"
 import {FaArrowLeft} from "react-icons/fa"
 import {FaArrowRightFromBracket} from "react-icons/fa6"
 import {Link} from "react-router-dom"
+import Navbar from "../Navbar/Navbar"
 
 
 
@@ -15,6 +16,7 @@ import "./Calculator.css"
 function Calculator(){
 const navigate=useNavigate()
 const[user,setUser]=useState(null)
+
 
 
 
@@ -45,6 +47,7 @@ function handleLogout(){
     const[value,setValue]=useState("")
     return(
         <section className="poly-calculator">
+            {user?<Navbar/>:""}
             <div className="logout_and_return_home">
                    
                    <button onClick={handleLogout}><FaArrowRightFromBracket className="logout-icon"/></button>
