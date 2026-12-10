@@ -153,7 +153,7 @@ function handleLogout(){
                 {Object.entries(noteList).map(([id,note])=>{
                     return(
                         <ul key={id}>
-                            <div className="noteline">{note.content}  <FaTrash className="noteTrash" onClick={()=>handleRemoveNote(id)}/></div>
+                            <div className="note-wrapper"><p  className="noteline">{note.content}</p> <FaTrash className="noteTrash" onClick={()=>handleRemoveNote(id)}/></div>
                         </ul>
                     )
                 })}

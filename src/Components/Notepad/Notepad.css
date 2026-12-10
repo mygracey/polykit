@@ -113,6 +113,7 @@
 
 .notepad-container .display-notes .noteline {
     width: 100%;
+    text-align: justify;
     height: fit-content;
     padding: 1rem;
     background: white;
@@ -120,6 +121,16 @@
     box-shadow: 0 0 2px rgb(230, 219, 219);
     display: flex;
     gap: 1rem;
+    border-radius: 1rem;
+}
+
+.notepad-container .display-notes .note-wrapper {
+    max-width: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+
 }
 
 .notepad-container .logout_and_return_home {
